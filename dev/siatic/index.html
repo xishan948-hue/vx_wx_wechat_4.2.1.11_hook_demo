@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>消息中心</title>
+  <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="消息中心首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3.25c-5.1 0-9.25 3.4-9.25 7.6 0 2.4 1.36 4.55 3.5 5.94l-.85 3.15 3.88-1.6c.87.2 1.78.31 2.72.31 5.1 0 9.25-3.4 9.25-7.6S17.1 3.25 12 3.25Zm-3.2 8.15a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1Zm6.4 0a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1Z"/></svg>
+        </span>
+        <span class="brand-name">微应答<span>WEB DESK</span></span>
+      </a>
+      <div class="workspace-label">工作台</div>
+      <nav class="side-nav" aria-label="主导航">
+        <a class="nav-item active" href="#inbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM4 14h4l1.5 2h5L16 14h4M8 9h8"/></svg>
+          <span>消息收件箱</span>
+          <span class="nav-count" id="nav-count">0</span>
+        </a>
+        <button class="nav-item global-nav-item" id="global-settings-open" type="button" aria-label="全局自动回复">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM8 9h8M8 13h5M8 16h3"/></svg>
+          <span>全局自动回复</span>
+          <span class="nav-count global-status" id="global-status">关</span>
+        </button>
+        <button class="nav-item friend-auto-item" id="friend-auto-toggle" type="button" role="switch" aria-checked="false" aria-label="自动同意好友申请" title="自动同意好友申请">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.9a3.4 3.4 0 0 0-3.4 3.4V20"/><circle cx="9.5" cy="7" r="3.5"/><path d="M19 8v6m-3-3h6"/></svg>
+          <span>自动同意好友申请</span>
+          <span class="friend-switch" id="friend-auto-indicator" aria-hidden="true"></span>
+        </button>
+        <button class="nav-item transfer-auto-item" id="transfer-auto-toggle" type="button" role="switch" aria-checked="false" aria-label="自动收款" title="自动收款">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-12 5h4"/></svg>
+          <span>自动收款</span>
+          <span class="transfer-switch" id="transfer-auto-indicator" aria-hidden="true"></span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="connection-indicator"></span>
+          <div><strong>本地服务</strong><small>仅此设备可访问</small></div>
+        </div>
+        <div class="profile">
+          <div class="profile-avatar">微</div>
+          <div class="profile-copy"><strong>对话助手</strong><small>消息管理</small></div>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="inbox" id="inbox">
+      <header class="inbox-header">
+        <div>
+          <div class="eyebrow">INBOX</div>
+          <h1>消息收件箱</h1>
+          <p>在一个地方查看并回复收到的消息</p>
+        </div>
+      </header>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4 4"/></svg>
+        <input id="search" type="search" placeholder="搜索联系人或消息" autocomplete="off" aria-label="搜索联系人或消息">
+        <kbd>Ctrl K</kbd>
+      </div>
+      <div class="list-heading">
+        <span>最近消息</span>
+        <span class="list-total" id="conversation-total">0 位联系人</span>
+      </div>
+      <div class="conversation-list" id="conversation-list" aria-live="polite">
+        <div class="list-loading">正在连接消息服务…</div>
+      </div>
+      <div class="list-footnote"><span class="live-dot"></span>消息实时同步中</div>
+    </section>
+
+    <section class="chat-panel" aria-label="聊天内容">
+      <div class="chat-empty" id="chat-empty">
+        <div class="empty-art">
+          <span class="empty-bubble bubble-one"></span>
+          <span class="empty-bubble bubble-two"></span>
+          <span class="empty-chat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v12H9l-5 3v-15Zm4 4h8m-8 3.5h5"/></svg>
+          </span>
+        </div>
+        <h2>选择一条消息开始</h2>
+        <p>收到的新消息会出现在这里，你可以随时回复。</p>
+      </div>
+      <div class="chat-view hidden" id="chat-view">
+        <header class="chat-header">
+          <button class="mobile-back" id="mobile-back" type="button" aria-label="返回消息列表">‹</button>
+          <div class="contact-avatar" id="contact-avatar">微</div>
+          <div class="contact-heading">
+            <h2 id="contact-name"></h2>
+            <div class="contact-status"><span class="live-dot"></span>微信联系人</div>
+          </div>
+          <button class="auto-reply-button" id="settings-open">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8 4.7v-2.4l-2.1-.55a6.1 6.1 0 0 0-.55-1.32l1.1-1.88-1.7-1.7-1.88 1.1a6.1 6.1 0 0 0-1.32-.55L13 3.8h-2.4l-.55 2.1a6.1 6.1 0 0 0-1.32.55l-1.88-1.1-1.7 1.7 1.1 1.88a6.1 6.1 0 0 0-.55 1.32l-2.1.55v2.4l2.1.55c.13.47.32.91.55 1.32l-1.1 1.88 1.7 1.7 1.88-1.1c.41.23.85.42 1.32.55l.55 2.1H13l.55-2.1c.47-.13.91-.32 1.32-.55l1.88 1.1 1.7-1.7-1.1-1.88c.23-.41.42-.85.55-1.32l2.1-.55Z"/></svg>
+            <span>自动回复</span>
+            <span class="toggle-indicator" id="auto-indicator"></span>
+          </button>
+        </header>
+        <div class="message-area">
+          <div class="message-date" id="message-date">最近消息</div>
+          <div class="messages" id="messages"></div>
+        </div>
+        <form class="composer" id="reply-form">
+          <div class="composer-toolbar">
+            <span>回复消息</span>
+            <span class="composer-hint">Enter 发送 · Shift + Enter 换行</span>
+          </div>
+          <textarea id="reply-input" rows="2" placeholder="输入回复内容…" aria-label="回复内容"></textarea>
+          <div class="composer-bottom">
+            <span class="composer-note">请保持沟通友善、清晰</span>
+            <button type="submit" class="send-button" id="send-button">
+              <span>发送</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4.5 14-2.7-5.3L5 12Zm6.8 1.7L19 5"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <form class="settings-card" id="settings-form">
+      <button class="modal-close" id="settings-close" type="button" aria-label="关闭">×</button>
+      <div class="settings-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.25c-5.1 0-9.25 3.4-9.25 7.6 0 2.4 1.36 4.55 3.5 5.94l-.85 3.15 3.88-1.6c.87.2 1.78.31 2.72.31 5.1 0 9.25-3.4 9.25-7.6S17.1 3.25 12 3.25Z"/><path d="M8.8 10.35h.01m6.39 0h.01"/></svg>
+      </div>
+      <div class="eyebrow">SMART REPLY</div>
+      <h2 id="settings-title">自动回复设置</h2>
+      <p class="settings-description">此设置仅对当前联系人生效。开启后，AI 会结合近期对话和人格设定生成回复。</p>
+      <label class="setting-switch">
+        <span><strong>启用自动回复</strong><small>新收到的消息将自动回复</small></span>
+        <input type="checkbox" id="auto-enabled">
+        <span class="switch-ui" aria-hidden="true"></span>
+      </label>
+      <label class="field-label" for="ai-base-url">AI_BASE_URL</label>
+      <input id="ai-base-url" type="url" maxlength="500" placeholder="https://api.example.com/v1" autocomplete="url">
+      <label class="field-label" for="ai-api-key">AI_API_KEY</label>
+      <input id="ai-api-key" type="password" maxlength="1000" placeholder="请输入 API Key" autocomplete="new-password">
+      <label class="field-label" for="ai-model">AI_MODEL</label>
+      <input id="ai-model" type="text" maxlength="150" placeholder="例如：gpt-4o-mini" autocomplete="off">
+      <label class="field-label" for="ai-persona">AI人格</label>
+      <textarea id="ai-persona" rows="4" maxlength="2000" placeholder="描述 AI 的身份、语气和回复风格"></textarea>
+      <div class="field-meta"><span>最多 2000 字</span><span id="persona-count">0 / 2000</span></div>
+      <section class="proactive-settings" aria-labelledby="proactive-title">
+        <div class="proactive-heading">
+          <div>
+            <div class="eyebrow">ONE-TIME MESSAGE</div>
+            <h3 id="proactive-title">主动发送</h3>
+          </div>
+          <span class="proactive-status" id="proactive-status" role="status">未启动</span>
+        </div>
+        <label class="field-label" for="proactive-messages">发送内容</label>
+        <textarea id="proactive-messages" rows="4" maxlength="10000" placeholder="每行填写一条消息"></textarea>
+        <div class="field-meta"><span>每行一条，最多 50 条</span><span id="message-count">0 条</span></div>
+        <div class="proactive-time-range">
+          <label class="field-label" for="proactive-start-time">开始时间
+            <input id="proactive-start-time" type="time" step="60">
+          </label>
+          <label class="field-label" for="proactive-end-time">结束时间
+            <input id="proactive-end-time" type="time" step="60">
+          </label>
+        </div>
+        <p class="proactive-hint">开始和结束时间间隔需为 10–30 分钟；启动后在时间段内发送一次，错过则等待次日。</p>
+        <label class="setting-switch proactive-random-switch">
+          <span><strong>随机选择内容</strong><small>关闭时只发送第一条</small></span>
+          <input type="checkbox" id="proactive-random">
+          <span class="switch-ui" aria-hidden="true"></span>
+        </label>
+        <div class="proactive-actions">
+          <button class="cancel-button" id="proactive-stop" type="button">停止</button>
+          <button class="save-button" id="proactive-start" type="button">启动</button>
+          <button class="save-button proactive-save" id="proactive-save" type="button">保存主动发送配置</button>
+        </div>
+        <div class="settings-warning hidden" id="proactive-error"></div>
+      </section>
+      <div class="settings-warning hidden" id="settings-error"></div>
+      <div class="modal-actions">
+        <button class="cancel-button" id="settings-cancel" type="button">取消</button>
+        <button class="save-button" type="submit">保存设置</button>
+      </div>
+    </form>
+  </div>
+  <div class="modal-backdrop hidden" id="global-settings-modal" role="dialog" aria-modal="true" aria-labelledby="global-settings-title">
+    <form class="settings-card global-settings-card" id="global-settings-form">
+      <button class="modal-close" id="global-settings-close" type="button" aria-label="关闭">×</button>
+      <div class="settings-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM8 9h8M8 13h5M8 16h3"/></svg>
+      </div>
+      <div class="eyebrow">GLOBAL SMART REPLY</div>
+      <h2 id="global-settings-title">全局自动回复</h2>
+      <p class="settings-description">仅当对应个人对话未开启自动回复时生效。个人自动回复优先级高于全局规则。</p>
+      <label class="setting-switch">
+        <span><strong>启用全局自动回复</strong><small>用于未单独开启个人自动回复的对话</small></span>
+        <input type="checkbox" id="global-auto-enabled">
+        <span class="switch-ui" aria-hidden="true"></span>
+      </label>
+      <label class="field-label" for="global-mode">回复方式</label>
+      <select id="global-mode" class="global-mode-select">
+        <option value="ai">AI 自动回复</option>
+        <option value="keyword">关键词回复</option>
+      </select>
+      <section id="global-ai-fields">
+        <label class="field-label" for="global-ai-base-url">URL</label>
+        <input id="global-ai-base-url" type="url" maxlength="500" placeholder="https://api.example.com/v1" autocomplete="url">
+        <label class="field-label" for="global-ai-api-key">Key</label>
+        <input id="global-ai-api-key" type="password" maxlength="1000" placeholder="请输入 API Key" autocomplete="new-password">
+        <label class="field-label" for="global-ai-model">Model</label>
+        <input id="global-ai-model" type="text" maxlength="150" placeholder="例如：gpt-4o-mini" autocomplete="off">
+        <label class="field-label" for="global-ai-persona">人格</label>
+        <textarea id="global-ai-persona" rows="4" maxlength="2000" placeholder="描述 AI 的身份、语气和回复风格"></textarea>
+        <div class="field-meta"><span>未来可在此添加 Skill</span><button class="skill-placeholder" type="button" disabled>＋ 添加 Skill（即将支持）</button></div>
+      </section>
+      <section id="global-keyword-fields" class="hidden">
+        <div class="global-rule-heading">
+          <div>
+            <label class="field-label">关键词规则</label>
+            <p class="global-rule-hint">按规则顺序查找，任一关键词命中后发送该组全部回复；每行一条回复。</p>
+          </div>
+          <button class="cancel-button" id="global-rule-add" type="button">＋ 添加规则</button>
+        </div>
+        <div id="global-keyword-rules"></div>
+      </section>
+      <div class="settings-warning hidden" id="global-settings-error"></div>
+      <div class="modal-actions">
+        <button class="cancel-button" id="global-settings-cancel" type="button">取消</button>
+        <button class="save-button" type="submit">保存全局设置</button>
+      </div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const $ = (selector) => document.querySelector(selector);
+      const list = $("#conversation-list");
+      const messageContainer = $("#messages");
+      const search = $("#search");
+      let conversations = [];
+      let activeSender = "";
+      let renderedMessageKey = "";
+      let pollBusy = false;
+      let lastPollError = "";
+      let settings = {
+        enabled: false,
+        ai_base_url: "",
+        ai_model: "",
+        ai_persona: "",
+        has_api_key: false,
+        last_error: ""
+      };
+      let proactive = {
+        messages: [],
+        start_time: "",
+        end_time: "",
+        random_message: false,
+        running: false,
+        status: "stopped"
+      };
+      let globalSettings = {
+        enabled: false,
+        mode: "ai",
+        ai_base_url: "",
+        ai_model: "",
+        ai_persona: "",
+        has_api_key: false,
+        keyword_rules: []
+      };
+      let friendAutoAcceptEnabled = false;
+      let transferAutoAcceptEnabled = false;
+      let globalKeywordRules = [];
+      let lastErrorShown = "";
+
+      async function request(url, options = {}) {
+        const response = await fetch(url, {
+          ...options,
+          headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "请求失败，请稍后重试");
+        return data;
+      }
+
+      function showToast(message, isError = false) {
+        const toast = $("#toast");
+        toast.textContent = message;
+        toast.classList.toggle("error", isError);
+        toast.classList.add("visible");
+        clearTimeout(showToast.timeout);
+        showToast.timeout = setTimeout(() => toast.classList.remove("visible"), 3200);
+      }
+
+      function formatTime(value) {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        const now = new Date();
+        if (date.toDateString() === now.toDateString()) {
+          return date.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+        }
+        return date.toLocaleDateString("zh-CN", { month: "numeric", day: "numeric" });
+      }
+
+      function initials(sender) {
+        return Array.from(sender || "?").slice(0, 1).join("").toUpperCase();
+      }
+
+      function displayConversationName(sender) {
+        const normalizedSender = sender.toLowerCase();
+        if (normalizedSender.includes("chatroom")) return `群${sender}`;
+        if (normalizedSender.startsWith("gh_")) return `公众号${sender}`;
+        if (normalizedSender.startsWith("wxid_")) return `好友对话${sender}`;
+        return sender;
+      }
+
+      function renderConversations() {
+        const query = search.value.trim().toLowerCase();
+        const ordered = [...conversations].sort((a, b) => {
+          if (a.is_pinned !== b.is_pinned) return a.is_pinned ? -1 : 1;
+          if (a.is_pinned && b.is_pinned && a.pinned_at !== b.pinned_at) {
+            return (b.pinned_at || "").localeCompare(a.pinned_at || "");
+          }
+          return new Date(b.last_timestamp) - new Date(a.last_timestamp);
+        });
+        const filtered = ordered.filter((item) =>
+          item.sender.toLowerCase().includes(query) ||
+          displayConversationName(item.sender).toLowerCase().includes(query) ||
+          item.last_message.toLowerCase().includes(query)
+        );
+        list.replaceChildren();
+        $("#conversation-total").textContent = `${conversations.length} 位联系人`;
+        const unreadTotal = conversations.reduce((sum, item) => sum + item.unread, 0);
+        $("#nav-count").textContent = unreadTotal > 99 ? "99+" : String(unreadTotal);
+        $("#nav-count").classList.toggle("hidden", unreadTotal === 0);
+
+        if (!filtered.length) {
+          const empty = document.createElement("div");
+          empty.className = "list-empty";
+          empty.innerHTML = query
+            ? '<span class="empty-search-icon">⌕</span><strong>没有找到相关消息</strong><small>试试其他联系人或关键词</small>'
+            : '<span class="empty-search-icon">✉</span><strong>还没有收到消息</strong><small>收到的消息会自动显示在这里</small>';
+          list.append(empty);
+          return;
+        }
+        filtered.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "conversation-row";
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = `conversation-item${item.sender === activeSender ? " selected" : ""}`;
+          const avatar = document.createElement("span");
+          avatar.className = "conversation-avatar";
+          avatar.textContent = initials(item.sender);
+          const copy = document.createElement("span");
+          copy.className = "conversation-copy";
+          const top = document.createElement("span");
+          top.className = "conversation-top";
+          const name = document.createElement("strong");
+          const displayName = displayConversationName(item.sender);
+          name.textContent = displayName;
+          const time = document.createElement("time");
+          time.textContent = formatTime(item.last_timestamp);
+          top.append(name, time);
+          const preview = document.createElement("span");
+          preview.className = "conversation-preview";
+          preview.textContent = `${item.last_direction === "outgoing" ? "我：" : ""}${item.last_message}`;
+          copy.append(top, preview);
+          button.append(avatar, copy);
+          if (item.unread) {
+            const badge = document.createElement("span");
+            badge.className = "unread-badge";
+            badge.textContent = item.unread > 99 ? "99+" : String(item.unread);
+            button.append(badge);
+          }
+          button.addEventListener("click", () => selectConversation(item.sender));
+          const pinButton = document.createElement("button");
+          pinButton.type = "button";
+          pinButton.className = `conversation-pin${item.is_pinned ? " pinned" : ""}`;
+          pinButton.title = item.is_pinned ? "取消置顶" : "置顶会话";
+          pinButton.setAttribute("aria-label", `${pinButton.title}：${displayName}`);
+          const pinIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          pinIcon.setAttribute("viewBox", "0 0 24 24");
+          pinIcon.setAttribute("aria-hidden", "true");
+          const pinPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          pinPath.setAttribute("d", "m16 3 5 5-4 1-4 4v6l-2-2-2-2H3l6-6 1-4z");
+          pinIcon.append(pinPath);
+          pinButton.append(pinIcon);
+          pinButton.addEventListener("click", async (event) => {
+            event.stopPropagation();
+            pinButton.disabled = true;
+            try {
+              const result = await request("/api/conversations/pin", {
+                method: "POST",
+                body: JSON.stringify({
+                  sender: item.sender,
+                  is_pinned: !item.is_pinned
+                })
+              });
+              const conversation = conversations.find(
+                (entry) => entry.sender === result.sender
+              );
+              if (conversation) {
+                conversation.is_pinned = result.is_pinned;
+                conversation.pinned_at = result.pinned_at;
+              }
+              renderConversations();
+              showToast(result.is_pinned ? "会话已置顶" : "已取消置顶");
+            } catch (error) {
+              showToast(error.message, true);
+              pinButton.disabled = false;
+            }
+          });
+          row.append(button, pinButton);
+          list.append(row);
+        });
+      }
+
+      function formatBytes(value) {
+        const size = Number(value);
+        if (!Number.isFinite(size) || size <= 0) return "";
+        const units = ["B", "KB", "MB", "GB"];
+        let number = size;
+        let index = 0;
+        while (number >= 1024 && index < units.length - 1) {
+          number /= 1024;
+          index += 1;
+        }
+        return `${index === 0 ? number : number.toFixed(number >= 100 ? 0 : 1)} ${units[index]}`;
+      }
+
+      function safeExternalUrl(value) {
+        if (typeof value !== "string" || !value.trim()) return "";
+        try {
+          const url = new URL(value, window.location.origin);
+          return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+        } catch (error) {
+          return "";
+        }
+      }
+
+      function createMediaFallback(item) {
+        const isEmoji = item.kind === "emoji" || item.kind === "sticker";
+        const fallback = document.createElement("div");
+        fallback.className = "media-fallback";
+        const icon = document.createElement("span");
+        icon.className = "media-fallback-icon";
+        icon.textContent = isEmoji ? "☺" : "▧";
+        const text = document.createElement("span");
+        text.className = "media-fallback-text";
+        text.textContent = isEmoji ? "表情包" : "图片";
+        const hint = document.createElement("small");
+        hint.textContent = "暂时无法加载预览";
+        fallback.append(icon, text, hint);
+        return fallback;
+      }
+
+      function createMediaElement(item) {
+        const isEmoji = item.kind === "emoji" || item.kind === "sticker";
+        const mediaUrl = typeof item.media_url === "string" ? item.media_url : "";
+        if (!mediaUrl) return createMediaFallback(item);
+        const link = document.createElement("a");
+        link.className = "message-media-link";
+        link.href = mediaUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = "点击查看大图";
+        const image = document.createElement("img");
+        image.className = isEmoji ? "message-emoji" : "message-image";
+        image.src = mediaUrl;
+        image.alt = isEmoji ? "表情包" : "图片";
+        image.loading = "lazy";
+        if (Number.isFinite(item.media_width) && item.media_width > 0) image.width = item.media_width;
+        if (Number.isFinite(item.media_height) && item.media_height > 0) image.height = item.media_height;
+        image.addEventListener("load", () => {
+          messageContainer.scrollTop = messageContainer.scrollHeight;
+        });
+        image.addEventListener("error", () => {
+          if (link.isConnected) link.replaceWith(createMediaFallback(item));
+          messageContainer.scrollTop = messageContainer.scrollHeight;
+        });
+        link.append(image);
+        return link;
+      }
+
+      function renderMessageBody(item, body, bubble) {
+        const kind = item.kind || "text";
+        const extra = item.extra && typeof item.extra === "object" ? item.extra : {};
+        if (kind === "image" || kind === "emoji" || kind === "sticker") {
+          bubble.classList.add("media-bubble", kind === "image" ? "image-bubble" : "emoji-bubble");
+          body.classList.add("media-content");
+          body.append(createMediaElement(item));
+          return;
+        }
+        if (kind === "quote" && extra.quote) {
+          const quote = extra.quote;
+          const reference = document.createElement("div");
+          reference.className = "message-quote";
+          const label = document.createElement("span");
+          label.className = "message-quote-label";
+          label.textContent = "引用消息";
+          const quoteText = document.createElement("div");
+          quoteText.className = "message-quote-text";
+          quoteText.textContent = (quote.reference_display_name ? `${quote.reference_display_name}：` : "") + (quote.reference_text || "引用内容");
+          reference.append(label, quoteText);
+          body.append(reference);
+          const reply = document.createElement("div");
+          reply.className = "message-quote-reply";
+          reply.textContent = quote.reply_text || "";
+          body.append(reply);
+          return;
+        }
+        if (kind === "link" || kind === "miniprogram" || kind === "music") {
+          const card = document.createElement("div");
+          card.className = "message-card";
+          const title = document.createElement("div");
+          title.className = "message-card-title";
+          title.textContent = extra.title || item.content || "消息";
+          const url = safeExternalUrl(extra.url || "");
+          if (url) {
+            const link = document.createElement("a");
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.append(title);
+            card.append(link);
+          } else {
+            card.append(title);
+          }
+          if (extra.description) {
+            const description = document.createElement("div");
+            description.className = "message-card-description";
+            description.textContent = extra.description;
+            card.append(description);
+          }
+          body.append(card);
+          return;
+        }
+        if (kind === "file") {
+          const card = document.createElement("div");
+          card.className = "message-card file-card";
+          const title = document.createElement("div");
+          title.className = "message-card-title";
+          title.textContent = extra.file_name || extra.title || item.content || "文件";
+          const meta = document.createElement("div");
+          meta.className = "message-card-meta";
+          meta.textContent = [extra.file_ext, formatBytes(extra.file_size)].filter(Boolean).join(" · ");
+          card.append(title, meta);
+          body.append(card);
+          return;
+        }
+        body.textContent = item.content || "";
+      }
+
+      function renderMessages(items) {
+        const key = JSON.stringify(items.map((item) => [
+          item.id,
+          item.kind,
+          item.content,
+          item.media_url,
+          item.media_mime,
+          item.media_width,
+          item.media_height
+        ]));
+        if (key === renderedMessageKey) return;
+        renderedMessageKey = key;
+        messageContainer.replaceChildren();
+        if (!items.length) {
+          const empty = document.createElement("div");
+          empty.className = "thread-empty";
+          empty.textContent = "还没有消息，发送一条回复开始对话。";
+          messageContainer.append(empty);
+          return;
+        }
+        items.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = `message-row ${item.direction} kind-${item.kind || "text"}`;
+          const bubble = document.createElement("div");
+          bubble.className = "message-bubble";
+          const body = document.createElement("div");
+          body.className = "message-content";
+          renderMessageBody(item, body, bubble);
+          const meta = document.createElement("div");
+          meta.className = "message-meta";
+          meta.textContent = formatTime(item.timestamp);
+          bubble.append(body, meta);
+          row.append(bubble);
+          messageContainer.append(row);
+        });
+        messageContainer.scrollTop = messageContainer.scrollHeight;
+        requestAnimationFrame(() => {
+          messageContainer.scrollTop = messageContainer.scrollHeight;
+        });
+        $("#message-date").textContent = "最近消息";
+      }
+
+      async function selectConversation(sender) {
+        activeSender = sender;
+        $(".app-shell").classList.add("show-chat");
+        renderedMessageKey = "";
+        $("#chat-empty").classList.add("hidden");
+        $("#chat-view").classList.remove("hidden");
+        $("#contact-name").textContent = sender;
+        $("#contact-avatar").textContent = initials(sender);
+        renderConversations();
+        await refreshMessages();
+        await refreshSettings(sender);
+      }
+
+      async function refreshMessages() {
+        if (!activeSender) return;
+        const data = await request(`/api/messages?sender=${encodeURIComponent(activeSender)}`);
+        if (activeSender) renderMessages(data.messages);
+      }
+
+      async function refreshSettings(sender) {
+        if (!sender) return;
+        const currentSettings = await request(`/api/settings?sender=${encodeURIComponent(sender)}`);
+        if (sender !== activeSender) return;
+        settings = currentSettings;
+        $("#auto-indicator").classList.toggle("enabled", settings.enabled);
+      }
+
+      function renderProactiveStatus() {
+        const statusText = {
+          stopped: "未启动",
+          waiting: "等待发送时间",
+          sending: "正在发送",
+          sent: "已发送",
+          failed: "发送失败"
+        };
+        $("#proactive-status").textContent = statusText[proactive.status] || "未启动";
+        $("#proactive-start").disabled = proactive.running;
+        $("#proactive-stop").disabled = !proactive.running;
+        $("#proactive-save").disabled = proactive.running;
+      }
+
+      async function refreshProactive(sender, loadForm = false) {
+        if (!sender) return;
+        const current = await request(`/api/proactive?sender=${encodeURIComponent(sender)}`);
+        if (sender !== activeSender) return;
+        proactive = current;
+        renderProactiveStatus();
+        if (loadForm) {
+          $("#proactive-messages").value = proactive.messages.join("\n");
+          $("#proactive-start-time").value = proactive.start_time;
+          $("#proactive-end-time").value = proactive.end_time;
+          $("#proactive-random").checked = proactive.random_message;
+          $("#message-count").textContent = `${proactive.messages.length} 条`;
+        }
+      }
+
+      function renderGlobalMode() {
+        const isAi = $("#global-mode").value === "ai";
+        $("#global-ai-fields").classList.toggle("hidden", !isAi);
+        $("#global-keyword-fields").classList.toggle("hidden", isAi);
+      }
+
+      function collectGlobalKeywordRules() {
+        return Array.from(
+          $("#global-keyword-rules").querySelectorAll(".global-rule-card")
+        ).map((card) => ({
+          keywords: card.querySelector(".global-rule-keywords").value
+            .split(/[，,\r\n]+/).map((value) => value.trim()).filter(Boolean),
+          replies: card.querySelector(".global-rule-replies").value
+            .split(/\r?\n/).map((value) => value.trim()).filter(Boolean)
+        }));
+      }
+
+      function renderGlobalKeywordRules() {
+        const container = $("#global-keyword-rules");
+        container.replaceChildren();
+        if (!globalKeywordRules.length) {
+          const empty = document.createElement("p");
+          empty.className = "global-rules-empty";
+          empty.textContent = "还没有规则，请添加关键词和对应回复。";
+          container.append(empty);
+          return;
+        }
+        globalKeywordRules.forEach((rule, index) => {
+          const card = document.createElement("section");
+          card.className = "global-rule-card";
+          const heading = document.createElement("div");
+          heading.className = "global-rule-card-heading";
+          const title = document.createElement("strong");
+          title.textContent = `规则 ${index + 1}`;
+          const remove = document.createElement("button");
+          remove.className = "rule-remove";
+          remove.type = "button";
+          remove.textContent = "删除";
+          remove.addEventListener("click", () => {
+            globalKeywordRules = collectGlobalKeywordRules();
+            globalKeywordRules.splice(index, 1);
+            renderGlobalKeywordRules();
+          });
+          heading.append(title, remove);
+
+          const keywordLabel = document.createElement("label");
+          keywordLabel.className = "field-label";
+          keywordLabel.textContent = "关键词（逗号分隔）";
+          const keywords = document.createElement("textarea");
+          keywords.className = "global-rule-keywords";
+          keywords.rows = 2;
+          keywords.maxLength = 5000;
+          keywords.placeholder = "例如：aaa, bbb, ccc";
+          keywords.value = rule.keywords.join(", ");
+
+          const replyLabel = document.createElement("label");
+          replyLabel.className = "field-label";
+          replyLabel.textContent = "回复内容（每行一条）";
+          const replies = document.createElement("textarea");
+          replies.className = "global-rule-replies";
+          replies.rows = 3;
+          replies.maxLength = 10000;
+          replies.placeholder = "例如：ccc\nvvv\n2sa";
+          replies.value = rule.replies.join("\n");
+          card.append(heading, keywordLabel, keywords, replyLabel, replies);
+          container.append(card);
+        });
+      }
+
+      function refreshGlobalStatus() {
+        $("#global-status").textContent = globalSettings.enabled ? "开" : "关";
+        $("#global-status").classList.toggle("global-status-enabled", globalSettings.enabled);
+      }
+
+      function setFriendAutoAcceptEnabled(enabled) {
+        friendAutoAcceptEnabled = enabled;
+        $("#friend-auto-toggle").setAttribute("aria-checked", String(enabled));
+        $("#friend-auto-indicator").classList.toggle("enabled", enabled);
+      }
+
+      function setTransferAutoAcceptEnabled(enabled) {
+        transferAutoAcceptEnabled = enabled;
+        $("#transfer-auto-toggle").setAttribute("aria-checked", String(enabled));
+        $("#transfer-auto-indicator").classList.toggle("enabled", enabled);
+      }
+
+      async function refresh() {
+        if (pollBusy) return;
+        pollBusy = true;
+        try {
+          const data = await request("/api/conversations");
+          conversations = data.conversations;
+          renderConversations();
+          if (!activeSender && conversations.length) {
+            await selectConversation(conversations[0].sender);
+          } else if (activeSender) {
+            await refreshMessages();
+            await refreshSettings(activeSender);
+            await refreshProactive(activeSender);
+          }
+          lastPollError = "";
+          if (!settings.last_error) lastErrorShown = "";
+          if (settings.last_error && settings.last_error !== lastErrorShown) {
+            lastErrorShown = settings.last_error;
+            showToast(`自动回复失败：${settings.last_error}`, true);
+          }
+        } catch (error) {
+          if (error.message !== lastPollError) {
+            lastPollError = error.message;
+            showToast(error.message, true);
+          }
+        } finally {
+          pollBusy = false;
+        }
+      }
+
+      $("#reply-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const input = $("#reply-input");
+        const content = input.value.trim();
+        if (!activeSender || !content) return;
+        const button = $("#send-button");
+        button.disabled = true;
+        try {
+          await request("/api/reply", {
+            method: "POST",
+            body: JSON.stringify({ sender: activeSender, content })
+          });
+          input.value = "";
+          await refresh();
+          input.focus();
+        } catch (error) {
+          showToast(error.message, true);
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      $("#reply-input").addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          $("#reply-form").requestSubmit();
+        }
+      });
+
+      search.addEventListener("input", renderConversations);
+      document.addEventListener("keydown", (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          search.focus();
+        }
+        if (event.key === "Escape") {
+          closeSettings();
+          closeGlobalSettings();
+        }
+      });
+
+      async function openSettings() {
+        const sender = activeSender;
+        if (!sender) return;
+        try {
+          await refreshSettings(sender);
+          await refreshProactive(sender, true);
+        } catch (error) {
+          showToast(error.message, true);
+          return;
+        }
+        if (sender !== activeSender) return;
+        $("#settings-title").textContent = `${sender} 的自动回复`;
+        $("#auto-enabled").checked = settings.enabled;
+        $("#ai-base-url").value = settings.ai_base_url;
+        $("#ai-api-key").value = "";
+        $("#ai-api-key").placeholder = settings.has_api_key
+          ? "已保存，留空则保持不变"
+          : "请输入 API Key";
+        $("#ai-model").value = settings.ai_model;
+        $("#ai-persona").value = settings.ai_persona;
+        $("#persona-count").textContent = `${settings.ai_persona.length} / 2000`;
+        $("#settings-error").classList.add("hidden");
+        $("#proactive-error").classList.add("hidden");
+        $("#settings-modal").classList.remove("hidden");
+        $("#auto-enabled").focus();
+      }
+
+      async function openGlobalSettings() {
+        try {
+          globalSettings = await request("/api/global-settings");
+          refreshGlobalStatus();
+        } catch (error) {
+          showToast(error.message, true);
+          return;
+        }
+        globalKeywordRules = globalSettings.keyword_rules.map((rule) => ({
+          keywords: [...rule.keywords],
+          replies: [...rule.replies]
+        }));
+        $("#global-auto-enabled").checked = globalSettings.enabled;
+        $("#global-mode").value = globalSettings.mode;
+        $("#global-ai-base-url").value = globalSettings.ai_base_url;
+        $("#global-ai-api-key").value = "";
+        $("#global-ai-api-key").placeholder = globalSettings.has_api_key
+          ? "已保存，留空则保持不变"
+          : "请输入 API Key";
+        $("#global-ai-model").value = globalSettings.ai_model;
+        $("#global-ai-persona").value = globalSettings.ai_persona;
+        $("#global-settings-error").classList.add("hidden");
+        renderGlobalMode();
+        renderGlobalKeywordRules();
+        $("#global-settings-modal").classList.remove("hidden");
+        $("#global-auto-enabled").focus();
+      }
+
+      function closeSettings() {
+        $("#settings-modal").classList.add("hidden");
+      }
+
+      function closeGlobalSettings() {
+        $("#global-settings-modal").classList.add("hidden");
+      }
+
+      $("#settings-open").addEventListener("click", openSettings);
+      $("#global-settings-open").addEventListener("click", openGlobalSettings);
+      $("#friend-auto-toggle").addEventListener("click", async () => {
+        const button = $("#friend-auto-toggle");
+        const enabled = !friendAutoAcceptEnabled;
+        button.disabled = true;
+        try {
+          const result = await request("/api/auto-accept-friend", {
+            method: "POST",
+            body: JSON.stringify({ enabled })
+          });
+          setFriendAutoAcceptEnabled(result.enabled);
+          showToast(enabled ? "已开启自动同意好友申请" : "已关闭自动同意好友申请");
+        } catch (error) {
+          showToast(error.message, true);
+        } finally {
+          button.disabled = false;
+        }
+      });
+      $("#transfer-auto-toggle").addEventListener("click", async () => {
+        const button = $("#transfer-auto-toggle");
+        const enabled = !transferAutoAcceptEnabled;
+        button.disabled = true;
+        try {
+          const result = await request("/api/auto-accept-transfer", {
+            method: "POST",
+            body: JSON.stringify({ enabled })
+          });
+          setTransferAutoAcceptEnabled(result.enabled);
+          showToast(enabled ? "已开启自动收款" : "已关闭自动收款");
+        } catch (error) {
+          showToast(error.message, true);
+        } finally {
+          button.disabled = false;
+        }
+      });
+      $("#global-settings-close").addEventListener("click", closeGlobalSettings);
+      $("#global-settings-cancel").addEventListener("click", closeGlobalSettings);
+      $("#global-settings-modal").addEventListener("click", (event) => {
+        if (event.target === $("#global-settings-modal")) closeGlobalSettings();
+      });
+      $("#global-mode").addEventListener("change", renderGlobalMode);
+      $("#global-rule-add").addEventListener("click", () => {
+        globalKeywordRules = collectGlobalKeywordRules();
+        globalKeywordRules.push({ keywords: [], replies: [] });
+        renderGlobalKeywordRules();
+        $("#global-keyword-rules .global-rule-card:last-child .global-rule-keywords").focus();
+      });
+      $("#mobile-back").addEventListener("click", () => $(".app-shell").classList.remove("show-chat"));
+      $("#settings-close").addEventListener("click", closeSettings);
+      $("#settings-cancel").addEventListener("click", closeSettings);
+      $("#settings-modal").addEventListener("click", (event) => {
+        if (event.target === $("#settings-modal")) closeSettings();
+      });
+      $("#global-settings-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const keywordRules = collectGlobalKeywordRules();
+        const payload = {
+          enabled: $("#global-auto-enabled").checked,
+          mode: $("#global-mode").value,
+          ai_base_url: $("#global-ai-base-url").value.trim(),
+          ai_api_key: $("#global-ai-api-key").value.trim(),
+          ai_model: $("#global-ai-model").value.trim(),
+          ai_persona: $("#global-ai-persona").value.trim(),
+          keyword_rules: keywordRules
+        };
+        try {
+          const saved = await request("/api/global-settings", {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+          globalSettings = {
+            ...globalSettings,
+            enabled: payload.enabled,
+            mode: payload.mode,
+            has_api_key: saved.has_api_key,
+            keyword_rules: keywordRules
+          };
+          refreshGlobalStatus();
+          closeGlobalSettings();
+          showToast("全局自动回复设置已保存");
+        } catch (error) {
+          $("#global-settings-error").textContent = error.message;
+          $("#global-settings-error").classList.remove("hidden");
+        }
+      });
+      $("#ai-persona").addEventListener("input", (event) => {
+        $("#persona-count").textContent = `${event.target.value.length} / 2000`;
+      });
+      $("#proactive-messages").addEventListener("input", (event) => {
+        const messages = event.target.value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+        $("#message-count").textContent = `${messages.length} 条`;
+      });
+      $("#proactive-save").addEventListener("click", async () => {
+        const sender = activeSender;
+        if (!sender) return;
+        const payload = {
+          sender,
+          messages: $("#proactive-messages").value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean),
+          start_time: $("#proactive-start-time").value,
+          end_time: $("#proactive-end-time").value,
+          random_message: $("#proactive-random").checked
+        };
+        try {
+          const saved = await request("/api/proactive/settings", {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+          if (sender !== activeSender) return;
+          proactive = saved;
+          renderProactiveStatus();
+          $("#proactive-error").classList.add("hidden");
+          showToast("主动发送配置已保存");
+        } catch (error) {
+          $("#proactive-error").textContent = error.message;
+          $("#proactive-error").classList.remove("hidden");
+        }
+      });
+      $("#proactive-start").addEventListener("click", async () => {
+        const sender = activeSender;
+        if (!sender) return;
+        try {
+          const result = await request("/api/proactive/start", {
+            method: "POST",
+            body: JSON.stringify({ sender })
+          });
+          if (sender !== activeSender) return;
+          proactive = result;
+          renderProactiveStatus();
+          showToast("主动发送已启动，将在所选时间段内发送一次");
+        } catch (error) {
+          $("#proactive-error").textContent = error.message;
+          $("#proactive-error").classList.remove("hidden");
+        }
+      });
+      $("#proactive-stop").addEventListener("click", async () => {
+        const sender = activeSender;
+        if (!sender) return;
+        try {
+          const result = await request("/api/proactive/stop", {
+            method: "POST",
+            body: JSON.stringify({ sender })
+          });
+          if (sender !== activeSender) return;
+          proactive = result;
+          renderProactiveStatus();
+          showToast("主动发送已停止");
+        } catch (error) {
+          showToast(error.message, true);
+        }
+      });
+      $("#settings-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const sender = activeSender;
+        if (!sender) return;
+        const payload = {
+          sender,
+          enabled: $("#auto-enabled").checked,
+          ai_base_url: $("#ai-base-url").value.trim(),
+          ai_api_key: $("#ai-api-key").value.trim(),
+          ai_model: $("#ai-model").value.trim(),
+          ai_persona: $("#ai-persona").value.trim()
+        };
+        try {
+          const saved = await request("/api/settings", {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+          if (sender !== activeSender) return;
+          settings = {
+            ...payload,
+            has_api_key: saved.has_api_key,
+            last_error: ""
+          };
+          $("#auto-indicator").classList.toggle("enabled", settings.enabled);
+          closeSettings();
+          showToast("自动回复设置已保存");
+        } catch (error) {
+          $("#settings-error").textContent = error.message;
+          $("#settings-error").classList.remove("hidden");
+        }
+      });
+
+      request("/api/global-settings")
+        .then((current) => {
+          globalSettings = current;
+          refreshGlobalStatus();
+        })
+        .catch((error) => showToast(error.message, true));
+      request("/api/auto-accept-friend")
+        .then((current) => setFriendAutoAcceptEnabled(current.enabled))
+        .catch((error) => showToast(error.message, true));
+      request("/api/auto-accept-transfer")
+        .then((current) => setTransferAutoAcceptEnabled(current.enabled))
+        .catch((error) => showToast(error.message, true));
+      refresh();
+      setInterval(refresh, 2000);
+    })();
+  </script>
+</body>
+</html>
