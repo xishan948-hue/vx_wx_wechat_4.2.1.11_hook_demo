@@ -1,6 +1,11 @@
 # 微应答 WEB DESK — 功能介绍文档
 # WeResponse (微应答) WEB DESK — Feature Overview
 
+1. 可以接入AI进行，由AI接管，全程代聊。
+2. 一对一接入AI，全局接入AI
+>>><img width="1510" height="945" alt="image" src="https://github.com/user-attachments/assets/24e24566-2029-416a-b567-f30090cb6dca" />
+
+
 > 本文档基于 **微应答 WEB DESK（消息中心）** 网页界面整理，提供中英文双语功能说明。  
 > This document outlines the core features of **WeResponse (微应答) WEB DESK (Message Center)** based on its web interface, presented in both Chinese and English.
 
